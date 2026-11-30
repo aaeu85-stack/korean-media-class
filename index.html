@@ -157,38 +157,30 @@
             </div>
           </div>
 
-          <!-- 1-3 -->
+          <!-- 1-3: 2칸 (제작자의 의도와 관점 / 반영된 고정 관념) -->
           <div class="space-y-4 bg-slate-50/80 p-5 rounded-xl border border-slate-200">
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
-              <h3 class="text-base font-bold text-slate-800">1-3. 현실 재구성 종합 및 제작자의 고정 관념과 근거</h3>
-              <span class="text-xs font-semibold text-slate-500">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <h3 class="text-base font-bold text-slate-800 leading-snug">1-3. 1-1, 1-2 활동 내용을 근거로 매체 자료에 반영된 제작자의 의도와 관점, 고정관념을 분석하시오</h3>
+              <span class="text-xs font-semibold text-slate-500 shrink-0">
                 합계: <strong id="count_1_3_total" class="text-rose-500">0</strong>
-                <span class="text-slate-400"> / 권장 60자 이상</span>
+                <span class="text-slate-400"> / 권장 40자 이상</span>
               </span>
-            </div>
-
-            <div>
-              <div class="flex justify-between items-center mb-1">
-                <label for="q1_3_sum" class="text-xs font-bold text-indigo-700">① 현실 재구성 종합</label>
-                <span class="text-xs font-semibold text-slate-500"><span id="count_q1_3_sum">0</span>자</span>
-              </div>
-              <textarea id="q1_3_sum" rows="2" placeholder="언어적·시각적 요소를 종합하여, 현실의 어떤 모습을 재구성해서 보여주는지 정리하세요." class="track-input w-full p-3 text-sm bg-white border border-slate-300 rounded-lg"></textarea>
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div>
                 <div class="flex justify-between items-center mb-1">
-                  <label for="q1_3_stereo" class="text-xs font-bold text-indigo-700">② 반영된 고정 관념</label>
-                  <span class="text-xs font-semibold text-slate-500"><span id="count_q1_3_stereo">0</span>자</span>
+                  <label for="q1_3_intent" class="text-xs font-bold text-indigo-700">① 제작자의 의도와 관점</label>
+                  <span class="text-xs font-semibold text-slate-500"><span id="count_q1_3_intent">0</span>자</span>
                 </div>
-                <textarea id="q1_3_stereo" rows="3" placeholder="제작자가 대상을 바라보는 편견이나 고정 관념을 적으세요." class="track-input w-full p-3 text-sm bg-white border border-slate-300 rounded-lg"></textarea>
+                <textarea id="q1_3_intent" rows="3" placeholder="1-1, 1-2의 근거를 바탕으로 제작자가 이 광고를 만든 의도와 대상을 바라보는 관점을 정리하세요." class="track-input w-full p-3 text-sm bg-white border border-slate-300 rounded-lg"></textarea>
               </div>
               <div>
                 <div class="flex justify-between items-center mb-1">
-                  <label for="q1_3_evid" class="text-xs font-bold text-indigo-700">③ 근거</label>
-                  <span class="text-xs font-semibold text-slate-500"><span id="count_q1_3_evid">0</span>자</span>
+                  <label for="q1_3_stereo" class="text-xs font-bold text-indigo-700">② 반영된 고정 관념</label>
+                  <span class="text-xs font-semibold text-slate-500"><span id="count_q1_3_stereo">0</span>자</span>
                 </div>
-                <textarea id="q1_3_evid" rows="3" placeholder="그렇게 판단한 광고 속 구체적 근거를 적으세요." class="track-input w-full p-3 text-sm bg-white border border-slate-300 rounded-lg"></textarea>
+                <textarea id="q1_3_stereo" rows="3" placeholder="1-1, 1-2의 근거를 바탕으로 매체 자료에 드러난 편견이나 고정 관념을 적으세요." class="track-input w-full p-3 text-sm bg-white border border-slate-300 rounded-lg"></textarea>
               </div>
             </div>
           </div>
@@ -308,7 +300,7 @@
                 </div>
               </div>
               <div class="bg-slate-50 p-4 rounded-xl border border-slate-200">
-                <h4 class="font-extrabold text-indigo-900 mb-2">1-3. 현실 재구성 종합 및 제작자의 고정 관념과 근거</h4>
+                <h4 class="font-extrabold text-indigo-900 mb-2">1-3. 제작자의 의도와 관점, 고정관념 분석</h4>
                 <p class="text-slate-700 whitespace-pre-line" id="repQ1_3"></p>
               </div>
               <div class="bg-emerald-50/70 p-4 rounded-xl border border-emerald-200">
@@ -340,7 +332,6 @@
   </main>
 
   <script>
-    // ★ 선생님 설정: 1단계에서 배포한 Apps Script 웹 앱 URL(/exec)을 아래 따옴표 안에 붙여넣으세요
     const GAS_API_URL = "https://script.google.com/macros/s/AKfycbyY6lNPqWCYFow9eTrEThugu_HiyGEvRDZjCpaHQ9TVELqO1w9dWRauz56Hy0_J1YHs/exec";
 
     (function() {
@@ -350,11 +341,10 @@
       const subIds = [
         'q1_1_lang', 'q1_1_vis',
         'q1_2_1', 'q1_2_2',
-        'q1_3_sum', 'q1_3_stereo', 'q1_3_evid',
+        'q1_3_intent', 'q1_3_stereo',
         'q2_1', 'q2_2'
       ];
 
-      // Apps Script 백엔드 API와 통신하는 공통 함수 (CORS 우회 text/plain 전송)
       async function callGasBackend(action, payload) {
         if (!GAS_API_URL || GAS_API_URL.includes("여기에")) {
           throw new Error("선생님이 아직 GAS_API_URL 주소를 설정하지 않았습니다.");
@@ -384,7 +374,7 @@
 
         const q1_1_len = lengths['q1_1_lang'] + lengths['q1_1_vis'];
         const q1_2_len = lengths['q1_2_1'] + lengths['q1_2_2'];
-        const q1_3_len = lengths['q1_3_sum'] + lengths['q1_3_stereo'] + lengths['q1_3_evid'];
+        const q1_3_len = lengths['q1_3_intent'] + lengths['q1_3_stereo'];
         const q2_len = lengths['q2_1'] + lengths['q2_2'];
         const q3El = document.getElementById('q3');
         const q3_len = q3El ? q3El.value.trim().length : 0;
@@ -399,7 +389,7 @@
 
         const c1_3 = document.getElementById('count_1_3_total');
         c1_3.textContent = q1_3_len;
-        c1_3.className = q1_3_len >= 60 ? 'font-extrabold text-emerald-600' : 'font-extrabold text-rose-500';
+        c1_3.className = q1_3_len >= 40 ? 'font-extrabold text-emerald-600' : 'font-extrabold text-rose-500';
 
         const c2 = document.getElementById('count_2_total');
         c2.textContent = q2_len;
@@ -418,7 +408,7 @@
         const isReady = allSubFieldsFilled &&
                         q1_1_len >= 25 &&
                         q1_2_len >= 25 &&
-                        q1_3_len >= 45 &&
+                        q1_3_len >= 30 &&
                         q2_len >= 25 &&
                         q3_len >= 200;
 
@@ -438,7 +428,7 @@
       function getCombinedData() {
         const q1_1 = `[언어적 표현] ${document.getElementById('q1_1_lang').value.trim()}\n[시각적 요소] ${document.getElementById('q1_1_vis').value.trim()}`;
         const q1_2 = `1) ${document.getElementById('q1_2_1').value.trim()}\n2) ${document.getElementById('q1_2_2').value.trim()}`;
-        const q1_3 = `[종합] ${document.getElementById('q1_3_sum').value.trim()}\n[반영된 고정 관념] ${document.getElementById('q1_3_stereo').value.trim()}\n[근거] ${document.getElementById('q1_3_evid').value.trim()}`;
+        const q1_3 = `[제작자의 의도와 관점] ${document.getElementById('q1_3_intent').value.trim()}\n[반영된 고정 관념] ${document.getElementById('q1_3_stereo').value.trim()}`;
         const q2 = `1) ${document.getElementById('q2_1').value.trim()}\n2) ${document.getElementById('q2_2').value.trim()}`;
         const q3 = document.getElementById('q3').value.trim();
 
@@ -475,7 +465,6 @@
           });
         }
 
-        // AI 자기점검 버튼 (fetch 통신)
         const aiBtn = document.getElementById('aiBtn');
         if (aiBtn) {
           aiBtn.addEventListener('click', async function() {
@@ -507,7 +496,6 @@
           });
         }
 
-        // 최종 제출 버튼 (fetch 통신)
         const submitBtn = document.getElementById('submitBtn');
         if (submitBtn) {
           submitBtn.addEventListener('click', async function() {
@@ -524,9 +512,8 @@
               { id: 'q1_1_vis', name: '1-1 시각적 요소' },
               { id: 'q1_2_1', name: '1-2 배제된 정보 1' },
               { id: 'q1_2_2', name: '1-2 배제된 정보 2' },
-              { id: 'q1_3_sum', name: '1-3 현실 재구성 종합' },
+              { id: 'q1_3_intent', name: '1-3 제작자의 의도와 관점' },
               { id: 'q1_3_stereo', name: '1-3 반영된 고정 관념' },
-              { id: 'q1_3_evid', name: '1-3 근거' },
               { id: 'q2_1', name: '2단계 좋은 광고의 조건 1' },
               { id: 'q2_2', name: '2단계 좋은 광고의 조건 2' },
               { id: 'q3', name: '3단계 비판적 견해' }
@@ -572,7 +559,6 @@
           });
         }
 
-        // 결과 보고서 이미지 다운로드 (외부 이미지 CORS 대응 포함)
         const downloadBtn = document.getElementById('downloadBtn');
         if (downloadBtn) {
           downloadBtn.addEventListener('click', function() {
