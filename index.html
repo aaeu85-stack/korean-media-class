@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>중2 국어 - 매체 자료의 재현 방식 분석하기</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Noto Sans KR', sans-serif;
+      background-color: #f8fafc;
+      color: #1e293b;
+    }
+    .step-card {
+      background: white;
+      border-radius: 1rem;
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -2px rgba(0, 0, 0, 0.05);
+      border: 1px solid #e2e8f0;
+    }
+    textarea {
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    textarea:focus {
+      outline: none;
+      border-color: #6366f1;
+      box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.15);
+    }
+  </style>
+</head>
+<body class="pb-16">
+
+  <!-- 상단 헤더 -->
+  <header class="bg-indigo-900 text-white py-5 px-4 shadow-md">
+    <div class="max-w-6xl mx-auto flex flex-col md:flex-row md:items-center md:justify-between gap-2">
+      <div>
+        <span class="inline-block bg-indigo-700 text-indigo-100 text-xs font-bold px-2.5 py-1 rounded-full mb-1">중학교 2학년 국어 · 매체 영역</span>
+        <h1 class="text-2xl md:text-3xl font-extrabold tracking-tight">매체 자료의 재현 방식 비판적으로 분석하기</h1>
+      </div>
+      <div class="text-sm text-indigo-200">
+        수행평가 연습 및 AI 자기점검 활동지
+      </div>
+    </div>
+  </header>
+
+  <!-- 메인 컨테이너 -->
+  <main class="max-w-6xl mx-auto px-4 mt-6">
+    <div class="flex flex-col lg:flex-row gap-6 items-start">
+
+      <!-- [좌측 / 모바일 상단 고정(Sticky)] 분석 대상 매체 자료 -->
+      <aside class="w-full lg:w-[420px] lg:sticky lg:top-4 z-30 shrink-0">
+        <div class="step-card overflow-hidden border-2 border-indigo-200 shadow-lg">
+          <div class="bg-indigo-950 text-white px-4 py-2.5 flex items-center justify-between">
+            <span class="font-bold text-xs tracking-wide">📌 분석 대상 매체 자료 (화면 고정)</span>
+            <button type="button" id="togglePosterBtn" class="lg:hidden bg-slate-700 text-white text-[11px] px-2 py-1 rounded">
+              접기 ▲
+            </button>
+          </div>
+
+          <div id="posterBody" class="p-3 bg-slate-100 max-h-[82vh] overflow-y-auto flex flex-col items-center">
+            <img
+              src="https://lh3.googleusercontent.com/d/1kJhyNFl_Sy-4-rRBfIRc4csS11kNlLxR"
+              alt="분석 대상 매체 자료"
+              class="w-full rounded-xl border border-slate-300 shadow-sm object-contain bg-white"
+              onerror="this.onerror=null; this.src='https://drive.google.com/thumbnail?id=1kJhyNFl_Sy-4-rRBfIRc4csS11kNlLxR&sz=w1000';"
+            >
+            <p class="text-[11px] text-slate-500 mt-2 text-center">
+              * 이미지가 작아 보이면 우클릭 → '새 탭에서 이미지 열기'로 크게 볼 수 있습니다.
+            </p>
+          </div>
+        </div>
+      </aside>
+
+      <!-- [우측] 학생 작성 활동지 영역 -->
+      <div class="flex-1 w-full space-y-6">
+
+        <!-- 학생 정보 입력 -->
+        <section class="step-card p-6">
+          <h2 class="text-lg font-bold text-slate-800 mb-4 flex items-center gap-2">
+            <span class="bg-slate-800 text-white w-6 h-6 rounded-full inline-flex items-center justify-center text-xs">0</span>
+            학생 정보 입력
+          </h2>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="studentId" class="block text-sm font-semibold text-slate-700 mb-1">학번</label>
+              <input type="text" id="studentId" placeholder="5자리 학번 입력 (예: 20101)" class="w-full px-4 py-2.5 border border-slate-300 rounded-lg focus:outline-none focus:border-indigo-500">
+            </div>
+            <div>
+              <label for="studentName" class="block text-sm font-semibold text-slate-700 mb-1">이름</label>
+              <input type="text" id="studentName" placeholder="이름 입력" class="w-full px-4 py-2.5 border border-slate-300 rounded-lg focus:outline-none focus:border-indigo-500">
+            </div>
+          </div>
+        </section>
+
+        <!-- 1단계 -->
+        <section class="step-card p-6 space-y-6">
+          <div class="border-b border-slate-200 pb-3">
+            <span class="text-xs font-bold text-indigo-600 uppercase tracking-wider">STEP 1</span>
+            <h2 class="text-xl font-extrabold text-slate-800">1단계. 매체 자료의 재현 방식 분석하기</h2>
+            <p class="text-sm text-slate-500 mt-1">고정된 매체 자료를 보며 각 항목에 맞게 분석한 내용을 작성하세요.</p>
+          </div>
+
+          <!-- 1-1 -->
+          <div class="space-y-4 bg-slate-50/80 p-5 rounded-xl border border-slate-200">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
+              <h3 class="text-base font-bold text-slate-800">1-1. 언어적·시각적 요소를 통한 현실 재구성</h3>
+              <span class="text-xs font-semibold text-slate-500">
+                합계: <strong id="count_1_1_total" class="text-rose-500">0</strong>
+                <span class="text-slate-400"> / 권장 30자 이상</span>
+              </span>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div>
+                <div class="flex justify-between items-center mb-1">
+                  <label for="q1_1_lang" class="text-xs font-bold text-indigo-700">① 언어적 표현</label>
+                  <span class="text-xs font-semibold text-slate-500"><span id="count_q1_1_lang">0</span>자</span>
+                </div>
+                <textarea id="q1_1_lang" rows="3" placeholder="광고에 쓰인 핵심 단어와 문구의 특징을 적으세요." class="track-input w-full p-3 text-sm bg-white border border-slate-300 rounded-lg"></textarea>
+              </div>
+              <div>
+                <div class="flex justify-between items-center mb-1">
+                  <label for="q1_1_vis" class="text-xs font-bold text-indigo-700">② 시각적 요소</label>
+                  <span class="text-xs font-semibold text-slate-500"><span id="count_q1_1_vis">0</span>자</span>
+                </div>
+                <textarea id="q1_1_vis" rows="3" placeholder="색감, 배치, 사진, 기호 등 시각적 연출의 특징을 적으세요." class="track-input w-full p-3 text-sm bg-white border border-slate-300 rounded-lg"></textarea>
+              </div>
+            </div>
+          </div>
+
+          <!-- 1-2 -->
+          <div class="space-y-4 bg-slate-50/80 p-5 rounded-xl border border-slate-200">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
+              <h3 class="text-base font-bold text-slate-800">1-2. 축소되거나 생략된, 즉 배제된 정보 (2가지)</h3>
+              <span class="text-xs font-semibold text-slate-500">
+                합계: <strong id="count_1_2_total" class="text-rose-500">0</strong>
+                <span class="text-slate-400"> / 권장 30자 이상</span>
+              </span>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div>
+                <div class="flex justify-between items-center mb-1">
+                  <label for="q1_2_1" class="text-xs font-bold text-indigo-700">① 배제된 정보 1</label>
+                  <span class="text-xs font-semibold text-slate-500"><span id="count_q1_2_1">0</span>자</span>
+                </div>
+                <textarea id="q1_2_1" rows="3" placeholder="광고에서 감추거나 줄인 첫 번째 정보를 적으세요." class="track-input w-full p-3 text-sm bg-white border border-slate-300 rounded-lg"></textarea>
+              </div>
+              <div>
+                <div class="flex justify-between items-center mb-1">
+                  <label for="q1_2_2" class="text-xs font-bold text-indigo-700">② 배제된 정보 2</label>
+                  <span class="text-xs font-semibold text-slate-500"><span id="count_q1_2_2">0</span>자</span>
+                </div>
+                <textarea id="q1_2_2" rows="3" placeholder="광고에서 감추거나 줄인 두 번째 정보를 적으세요." class="track-input w-full p-3 text-sm bg-white border border-slate-300 rounded-lg"></textarea>
+              </div>
+            </div>
+          </div>
+
+          <!-- 1-3 -->
+          <div class="space-y-4 bg-slate-50/80 p-5 rounded-xl border border-slate-200">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
+              <h3 class="text-base font-bold text-slate-800">1-3. 현실 재구성 종합 및 제작자의 고정 관념과 근거</h3>
+              <span class="text-xs font-semibold text-slate-500">
+                합계: <strong id="count_1_3_total" class="text-rose-500">0</strong>
+                <span class="text-slate-400"> / 권장 60자 이상</span>
+              </span>
+            </div>
+
+            <div>
+              <div class="flex justify-between items-center mb-1">
+                <label for="q1_3_sum" class="text-xs font-bold text-indigo-700">① 현실 재구성 종합</label>
+                <span class="text-xs font-semibold text-slate-500"><span id="count_q1_3_sum">0</span>자</span>
+              </div>
+              <textarea id="q1_3_sum" rows="2" placeholder="언어적·시각적 요소를 종합하여, 현실의 어떤 모습을 재구성해서 보여주는지 정리하세요." class="track-input w-full p-3 text-sm bg-white border border-slate-300 rounded-lg"></textarea>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div>
+                <div class="flex justify-between items-center mb-1">
+                  <label for="q1_3_stereo" class="text-xs font-bold text-indigo-700">② 반영된 고정 관념</label>
+                  <span class="text-xs font-semibold text-slate-500"><span id="count_q1_3_stereo">0</span>자</span>
+                </div>
+                <textarea id="q1_3_stereo" rows="3" placeholder="제작자가 대상을 바라보는 편견이나 고정 관념을 적으세요." class="track-input w-full p-3 text-sm bg-white border border-slate-300 rounded-lg"></textarea>
+              </div>
+              <div>
+                <div class="flex justify-between items-center mb-1">
+                  <label for="q1_3_evid" class="text-xs font-bold text-indigo-700">③ 근거</label>
+                  <span class="text-xs font-semibold text-slate-500"><span id="count_q1_3_evid">0</span>자</span>
+                </div>
+                <textarea id="q1_3_evid" rows="3" placeholder="그렇게 판단한 광고 속 구체적 근거를 적으세요." class="track-input w-full p-3 text-sm bg-white border border-slate-300 rounded-lg"></textarea>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 2단계 -->
+        <section class="step-card p-6 space-y-5">
+          <div class="border-b border-slate-200 pb-3 flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+            <div>
+              <span class="text-xs font-bold text-emerald-600 uppercase tracking-wider">STEP 2</span>
+              <h2 class="text-xl font-extrabold text-slate-800">2단계. 바람직한(좋은) 광고의 조건 세우기</h2>
+            </div>
+            <div class="text-right">
+              <span class="text-xs font-semibold text-slate-500">합계: </span>
+              <span id="count_2_total" class="text-sm font-extrabold text-rose-500">0</span>
+              <span class="text-xs text-slate-400"> / 권장 30자 이상</span>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 bg-emerald-50/60 p-5 rounded-xl border border-emerald-200">
+            <div>
+              <div class="flex justify-between items-center mb-1">
+                <label for="q2_1" class="text-xs font-bold text-emerald-800">① 좋은 광고의 조건 1</label>
+                <span class="text-xs font-semibold text-emerald-700"><span id="count_q2_1">0</span>자</span>
+              </div>
+              <textarea id="q2_1" rows="3" placeholder="매체 자료가 갖추어야 할 첫 번째 조건을 적으세요." class="track-input w-full p-3 text-sm bg-white border border-slate-300 rounded-lg"></textarea>
+            </div>
+            <div>
+              <div class="flex justify-between items-center mb-1">
+                <label for="q2_2" class="text-xs font-bold text-emerald-800">② 좋은 광고의 조건 2</label>
+                <span class="text-xs font-semibold text-emerald-700"><span id="count_q2_2">0</span>자</span>
+              </div>
+              <textarea id="q2_2" rows="3" placeholder="매체 자료가 갖추어야 할 두 번째 조건을 적으세요." class="track-input w-full p-3 text-sm bg-white border border-slate-300 rounded-lg"></textarea>
+            </div>
+          </div>
+        </section>
+
+        <!-- 3단계 -->
+        <section class="step-card p-6 space-y-4">
+          <div class="border-b border-slate-200 pb-3 flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+            <div>
+              <span class="text-xs font-bold text-rose-600 uppercase tracking-wider">STEP 3</span>
+              <h2 class="text-xl font-extrabold text-slate-800">3단계. 매체 자료에 대한 비판적 견해 서술하기</h2>
+              <p class="text-sm text-slate-500 mt-1">1·2단계 분석 내용을 근거로 연결하여 완결된 3단락의 글을 작성하세요.</p>
+            </div>
+            <div class="text-right">
+              <span id="charCount" class="text-sm font-extrabold text-rose-500">0</span>
+              <span class="text-xs text-slate-400"> / 권장 250자 이상</span>
+            </div>
+          </div>
+
+          <div class="bg-amber-50 border border-amber-200 rounded-lg p-3.5 text-xs text-amber-900 space-y-1">
+            <p class="font-bold">💡 3단락 구성 안내</p>
+            <p>• <strong>1단락:</strong> 이 광고의 한계와 개선 방안</p>
+            <p>• <strong>2단락:</strong> 이러한 광고가 청소년에게 미칠 수 있는 부정적 영향</p>
+            <p>• <strong>3단락:</strong> 매체 이용자가 광고를 수용할 때 지녀야 할 비판적 태도</p>
+          </div>
+
+          <textarea id="q3" rows="7" placeholder="3단락으로 구성된 비판적 견해를 작성하세요." class="track-input w-full p-4 text-sm leading-relaxed bg-white border border-slate-300 rounded-xl"></textarea>
+
+          <!-- AI 자기점검 코칭 영역 -->
+          <div class="pt-2 flex flex-col sm:flex-row items-center justify-between gap-3">
+            <p class="text-xs text-slate-500">
+              * 모든 칸을 채우면 AI 튜터에게 점검 힌트를 받을 수 있습니다. (최대 <strong>2회</strong>)
+            </p>
+            <button type="button" id="aiBtn" disabled
+              class="w-full sm:w-auto px-5 py-2.5 rounded-xl font-bold text-sm text-white bg-slate-300 cursor-not-allowed transition flex items-center justify-center gap-2 shadow-sm">
+              <span>🤖 AI 자기점검 힌트 받기</span>
+              <span id="aiCountBadge" class="bg-black/20 px-2 py-0.5 rounded-full text-xs">남은 횟수: 2회</span>
+            </button>
+          </div>
+
+          <!-- AI 피드백 출력 박스 -->
+          <div id="aiFeedbackBox" class="hidden mt-4 bg-indigo-50 border-2 border-indigo-200 rounded-xl p-5 space-y-2">
+            <div class="flex items-center gap-2 text-indigo-800 font-extrabold text-sm">
+              <span>👩‍🏫 국어 AI 튜터의 점검 힌트</span>
+            </div>
+            <p id="aiFeedbackText" class="text-sm text-slate-700 leading-relaxed whitespace-pre-line"></p>
+          </div>
+        </section>
+
+        <!-- 최종 제출 버튼 -->
+        <div class="flex justify-center pt-2">
+          <button type="button" id="submitBtn"
+            class="w-full sm:w-96 py-4 rounded-2xl font-extrabold text-base text-white bg-indigo-600 hover:bg-indigo-700 shadow-lg hover:shadow-xl transition transform active:scale-98 cursor-pointer">
+            ✅ 작성 완료 및 선생님께 제출하기
+          </button>
+        </div>
+
+        <!-- 제출 완료 결과 보고서 카드 -->
+        <section id="resultSection" class="hidden space-y-4 pt-6 border-t-2 border-dashed border-slate-300">
+          <div class="bg-emerald-600 text-white p-4 rounded-xl text-center font-bold shadow">
+            🎉 제출이 완료되었습니다! 아래 결과 카드를 이미지로 저장한 뒤 패들렛에 업로드하세요.
+          </div>
+
+          <div id="reportCard" class="bg-white p-8 rounded-2xl shadow-xl border-2 border-indigo-900 space-y-6">
+            <div class="border-b-2 border-indigo-900 pb-4 flex justify-between items-end">
+              <div>
+                <span class="text-xs font-bold text-indigo-600">중2 국어 · 매체 비판적 읽기 수행 활동 보고서</span>
+                <h3 class="text-2xl font-black text-slate-900 mt-1">매체 자료의 재현 방식 분석 결과</h3>
+              </div>
+              <div class="text-right">
+                <p class="text-sm font-bold text-slate-700" id="repStudentInfo"></p>
+                <p class="text-xs text-slate-400" id="repDate"></p>
+              </div>
+            </div>
+
+            <div class="space-y-4 text-sm">
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div class="bg-slate-50 p-4 rounded-xl border border-slate-200">
+                  <h4 class="font-extrabold text-indigo-900 mb-2">1-1. 언어적·시각적 요소를 통한 현실 재구성</h4>
+                  <p class="text-slate-700 whitespace-pre-line" id="repQ1_1"></p>
+                </div>
+                <div class="bg-slate-50 p-4 rounded-xl border border-slate-200">
+                  <h4 class="font-extrabold text-indigo-900 mb-2">1-2. 축소되거나 생략된, 즉 배제된 정보</h4>
+                  <p class="text-slate-700 whitespace-pre-line" id="repQ1_2"></p>
+                </div>
+              </div>
+              <div class="bg-slate-50 p-4 rounded-xl border border-slate-200">
+                <h4 class="font-extrabold text-indigo-900 mb-2">1-3. 현실 재구성 종합 및 제작자의 고정 관념과 근거</h4>
+                <p class="text-slate-700 whitespace-pre-line" id="repQ1_3"></p>
+              </div>
+              <div class="bg-emerald-50/70 p-4 rounded-xl border border-emerald-200">
+                <h4 class="font-extrabold text-emerald-900 mb-2">2단계. 좋은 광고의 조건</h4>
+                <p class="text-slate-700 whitespace-pre-line" id="repQ2"></p>
+              </div>
+              <div class="bg-indigo-50/60 p-4 rounded-xl border border-indigo-200">
+                <h4 class="font-extrabold text-indigo-900 mb-2">3단계. 매체 자료에 대한 비판적 견해</h4>
+                <p class="text-slate-800 leading-relaxed whitespace-pre-line" id="repQ3"></p>
+              </div>
+            </div>
+          </div>
+
+          <!-- 이미지 저장 및 패들렛 이동 버튼 그룹 -->
+          <div class="flex flex-col sm:flex-row justify-center gap-3 pt-2">
+            <button type="button" id="downloadBtn"
+              class="px-6 py-3.5 rounded-xl font-bold text-sm text-white bg-slate-800 hover:bg-slate-900 shadow transition flex items-center justify-center gap-2 cursor-pointer">
+              <span>📸 1. 결과 보고서 이미지(PNG) 저장</span>
+            </button>
+            <a id="padletLinkBtn" href="https://padlet.com/yjmkth/padlet-s025sdriaemfm4w724m7" target="_blank" rel="noopener noreferrer"
+              class="px-6 py-3.5 rounded-xl font-bold text-sm text-white bg-pink-600 hover:bg-pink-700 shadow transition flex items-center justify-center gap-2 no-underline">
+              <span>📌 2. 패들렛으로 이동하여 올리기</span>
+            </a>
+          </div>
+        </section>
+
+      </div>
+    </div>
+  </main>
+
+  <script>
+    // ★ 선생님 설정: 1단계에서 배포한 Apps Script 웹 앱 URL(/exec)을 아래 따옴표 안에 붙여넣으세요
+    const GAS_API_URL = "https://script.google.com/macros/s/https://script.google.com/macros/s/AKfycbyY6lNPqWCYFow9eTrEThugu_HiyGEvRDZjCpaHQ9TVELqO1w9dWRauz56Hy0_J1YHs/exec/exec";
+
+    (function() {
+      let aiUsedCount = 0;
+      const MAX_AI_USES = 2;
+
+      const subIds = [
+        'q1_1_lang', 'q1_1_vis',
+        'q1_2_1', 'q1_2_2',
+        'q1_3_sum', 'q1_3_stereo', 'q1_3_evid',
+        'q2_1', 'q2_2'
+      ];
+
+      // Apps Script 백엔드 API와 통신하는 공통 함수 (CORS 우회 text/plain 전송)
+      async function callGasBackend(action, payload) {
+        if (!GAS_API_URL || GAS_API_URL.includes("여기에")) {
+          throw new Error("선생님이 아직 GAS_API_URL 주소를 설정하지 않았습니다.");
+        }
+        const response = await fetch(GAS_API_URL, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'text/plain;charset=utf-8'
+          },
+          body: JSON.stringify({ action: action, payload: payload })
+        });
+        if (!response.ok) {
+          throw new Error("HTTP 오류 상태: " + response.status);
+        }
+        return await response.json();
+      }
+
+      function updateAllCounts() {
+        const lengths = {};
+        subIds.forEach(function(id) {
+          const el = document.getElementById(id);
+          const len = el ? el.value.trim().length : 0;
+          lengths[id] = len;
+          const countSpan = document.getElementById('count_' + id);
+          if (countSpan) countSpan.textContent = len;
+        });
+
+        const q1_1_len = lengths['q1_1_lang'] + lengths['q1_1_vis'];
+        const q1_2_len = lengths['q1_2_1'] + lengths['q1_2_2'];
+        const q1_3_len = lengths['q1_3_sum'] + lengths['q1_3_stereo'] + lengths['q1_3_evid'];
+        const q2_len = lengths['q2_1'] + lengths['q2_2'];
+        const q3El = document.getElementById('q3');
+        const q3_len = q3El ? q3El.value.trim().length : 0;
+
+        const c1_1 = document.getElementById('count_1_1_total');
+        c1_1.textContent = q1_1_len;
+        c1_1.className = q1_1_len >= 30 ? 'font-extrabold text-emerald-600' : 'font-extrabold text-rose-500';
+
+        const c1_2 = document.getElementById('count_1_2_total');
+        c1_2.textContent = q1_2_len;
+        c1_2.className = q1_2_len >= 30 ? 'font-extrabold text-emerald-600' : 'font-extrabold text-rose-500';
+
+        const c1_3 = document.getElementById('count_1_3_total');
+        c1_3.textContent = q1_3_len;
+        c1_3.className = q1_3_len >= 60 ? 'font-extrabold text-emerald-600' : 'font-extrabold text-rose-500';
+
+        const c2 = document.getElementById('count_2_total');
+        c2.textContent = q2_len;
+        c2.className = q2_len >= 30 ? 'text-sm font-extrabold text-emerald-600' : 'text-sm font-extrabold text-rose-500';
+
+        const charCountEl = document.getElementById('charCount');
+        charCountEl.textContent = q3_len;
+        charCountEl.className = q3_len >= 250
+          ? 'text-sm font-extrabold text-emerald-600'
+          : 'text-sm font-extrabold text-rose-500';
+
+        const allSubFieldsFilled = subIds.every(function(id) {
+          return lengths[id] >= 5;
+        });
+
+        const isReady = allSubFieldsFilled &&
+                        q1_1_len >= 25 &&
+                        q1_2_len >= 25 &&
+                        q1_3_len >= 45 &&
+                        q2_len >= 25 &&
+                        q3_len >= 200;
+
+        const aiBtn = document.getElementById('aiBtn');
+        if (aiUsedCount >= MAX_AI_USES) {
+          aiBtn.disabled = true;
+          aiBtn.className = "w-full sm:w-auto px-5 py-2.5 rounded-xl font-bold text-sm text-white bg-slate-400 cursor-not-allowed flex items-center justify-center gap-2";
+        } else if (isReady) {
+          aiBtn.disabled = false;
+          aiBtn.className = "w-full sm:w-auto px-5 py-2.5 rounded-xl font-bold text-sm text-white bg-purple-600 hover:bg-purple-700 cursor-pointer transition flex items-center justify-center gap-2 shadow-md";
+        } else {
+          aiBtn.disabled = true;
+          aiBtn.className = "w-full sm:w-auto px-5 py-2.5 rounded-xl font-bold text-sm text-white bg-slate-300 cursor-not-allowed transition flex items-center justify-center gap-2";
+        }
+      }
+
+      function getCombinedData() {
+        const q1_1 = `[언어적 표현] ${document.getElementById('q1_1_lang').value.trim()}\n[시각적 요소] ${document.getElementById('q1_1_vis').value.trim()}`;
+        const q1_2 = `1) ${document.getElementById('q1_2_1').value.trim()}\n2) ${document.getElementById('q1_2_2').value.trim()}`;
+        const q1_3 = `[종합] ${document.getElementById('q1_3_sum').value.trim()}\n[반영된 고정 관념] ${document.getElementById('q1_3_stereo').value.trim()}\n[근거] ${document.getElementById('q1_3_evid').value.trim()}`;
+        const q2 = `1) ${document.getElementById('q2_1').value.trim()}\n2) ${document.getElementById('q2_2').value.trim()}`;
+        const q3 = document.getElementById('q3').value.trim();
+
+        return {
+          studentId: document.getElementById('studentId').value.trim(),
+          studentName: document.getElementById('studentName').value.trim(),
+          q1_1: q1_1,
+          q1_2: q1_2,
+          q1_3: q1_3,
+          q2: q2,
+          q3: q3,
+          aiUsedCount: aiUsedCount
+        };
+      }
+
+      document.addEventListener('DOMContentLoaded', function() {
+        document.querySelectorAll('.track-input').forEach(function(textarea) {
+          textarea.addEventListener('input', updateAllCounts);
+          textarea.addEventListener('keyup', updateAllCounts);
+          textarea.addEventListener('change', updateAllCounts);
+        });
+
+        const togglePosterBtn = document.getElementById('togglePosterBtn');
+        if (togglePosterBtn) {
+          togglePosterBtn.addEventListener('click', function() {
+            const body = document.getElementById('posterBody');
+            if (body.classList.contains('hidden')) {
+              body.classList.remove('hidden');
+              togglePosterBtn.textContent = '접기 ▲';
+            } else {
+              body.classList.add('hidden');
+              togglePosterBtn.textContent = '펼치기 ▼';
+            }
+          });
+        }
+
+        // AI 자기점검 버튼 (fetch 통신)
+        const aiBtn = document.getElementById('aiBtn');
+        if (aiBtn) {
+          aiBtn.addEventListener('click', async function() {
+            if (aiUsedCount >= MAX_AI_USES) return;
+
+            const feedbackBox = document.getElementById('aiFeedbackBox');
+            const feedbackText = document.getElementById('aiFeedbackText');
+
+            aiBtn.disabled = true;
+            aiBtn.innerHTML = '<span>⏳ AI 선생님이 글을 읽는 중...</span>';
+
+            try {
+              const payload = getCombinedData();
+              const res = await callGasBackend('ai', payload);
+              if (res && res.status === 'success') {
+                aiUsedCount++;
+                feedbackBox.classList.remove('hidden');
+                feedbackText.textContent = res.feedback;
+              } else {
+                alert((res && res.message) || 'AI 피드백을 불러오는 중 오류가 발생했습니다.');
+              }
+            } catch (err) {
+              alert('통신 오류: ' + err.message);
+            } finally {
+              const remaining = MAX_AI_USES - aiUsedCount;
+              aiBtn.innerHTML = `<span>🤖 AI 자기점검 힌트 받기</span><span class="bg-black/20 px-2 py-0.5 rounded-full text-xs">남은 횟수: ${remaining}회</span>`;
+              updateAllCounts();
+            }
+          });
+        }
+
+        // 최종 제출 버튼 (fetch 통신)
+        const submitBtn = document.getElementById('submitBtn');
+        if (submitBtn) {
+          submitBtn.addEventListener('click', async function() {
+            const data = getCombinedData();
+
+            if (!data.studentId || !data.studentName) {
+              alert('맨 위 0단계에서 학번과 이름을 먼저 입력해 주세요!');
+              document.getElementById('studentId').focus();
+              return;
+            }
+
+            const emptyFields = [
+              { id: 'q1_1_lang', name: '1-1 언어적 표현' },
+              { id: 'q1_1_vis', name: '1-1 시각적 요소' },
+              { id: 'q1_2_1', name: '1-2 배제된 정보 1' },
+              { id: 'q1_2_2', name: '1-2 배제된 정보 2' },
+              { id: 'q1_3_sum', name: '1-3 현실 재구성 종합' },
+              { id: 'q1_3_stereo', name: '1-3 반영된 고정 관념' },
+              { id: 'q1_3_evid', name: '1-3 근거' },
+              { id: 'q2_1', name: '2단계 좋은 광고의 조건 1' },
+              { id: 'q2_2', name: '2단계 좋은 광고의 조건 2' },
+              { id: 'q3', name: '3단계 비판적 견해' }
+            ].filter(function(f) {
+              return !document.getElementById(f.id).value.trim();
+            });
+
+            if (emptyFields.length > 0) {
+              alert(`아직 작성하지 않은 칸이 있습니다:\n- ${emptyFields[0].name}`);
+              document.getElementById(emptyFields[0].id).focus();
+              return;
+            }
+
+            submitBtn.disabled = true;
+            submitBtn.textContent = '⏳ 구글 시트에 저장하는 중...';
+
+            try {
+              const res = await callGasBackend('save', data);
+              if (res && res.status === 'success') {
+                document.getElementById('repStudentInfo').textContent = `${data.studentId} ${data.studentName}`;
+                document.getElementById('repDate').textContent = new Date().toLocaleString('ko-KR');
+                document.getElementById('repQ1_1').textContent = data.q1_1;
+                document.getElementById('repQ1_2').textContent = data.q1_2;
+                document.getElementById('repQ1_3').textContent = data.q1_3;
+                document.getElementById('repQ2').textContent = data.q2;
+                document.getElementById('repQ3').textContent = data.q3;
+
+                const resultSection = document.getElementById('resultSection');
+                resultSection.classList.remove('hidden');
+                resultSection.scrollIntoView({ behavior: 'smooth' });
+
+                submitBtn.textContent = '✅ 제출 완료 (다시 제출하려면 클릭)';
+              } else {
+                alert('저장 중 오류가 발생했습니다: ' + (res && res.message));
+                submitBtn.textContent = '✅ 작성 완료 및 선생님께 제출하기';
+              }
+            } catch (err) {
+              alert('통신 오류: ' + err.message);
+              submitBtn.textContent = '✅ 작성 완료 및 선생님께 제출하기';
+            } finally {
+              submitBtn.disabled = false;
+            }
+          });
+        }
+
+        // 결과 보고서 이미지 다운로드 (외부 이미지 CORS 대응 포함)
+        const downloadBtn = document.getElementById('downloadBtn');
+        if (downloadBtn) {
+          downloadBtn.addEventListener('click', function() {
+            const card = document.getElementById('reportCard');
+            const studentId = document.getElementById('studentId').value.trim() || '학생';
+            const studentName = document.getElementById('studentName').value.trim() || '결과';
+
+            html2canvas(card, { scale: 2, backgroundColor: '#ffffff', useCORS: true }).then(function(canvas) {
+              const link = document.createElement('a');
+              link.download = `매체분석_결과보고서_${studentId}_${studentName}.png`;
+              link.href = canvas.toDataURL('image/png');
+              link.click();
+            });
+          });
+        }
+
+        updateAllCounts();
+      });
+    })();
+  </script>
+</body>
+</html>
